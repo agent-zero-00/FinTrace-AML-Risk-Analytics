@@ -1,0 +1,43 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-of-root/
+.ruff_cache/
+.venv/
+venv/
+.deps/
+.DS_Store
+.idea/
+.vscode/
+
+# Data and generated artifacts
+data/raw/*
+data/interim/*
+artifacts/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!artifacts/.gitkeep
+*.parquet
+*.joblib
+
+# Secrets
+.env
+.streamlit/secrets.toml
+kaggle.json
+.env.*
+!.env.example
+*.log
+*.dump
+*.dpapi.json
+work/
+build/
+dist/
+
+# Local agent planning and operator verification notes
+AGENTS.md
+**/AGENTS.md
+plan.md
+STATUS.md
+PROJECT_BRIEF.md
+docs/RENAME_VERIFICATION.md
