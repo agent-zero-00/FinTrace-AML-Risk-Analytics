@@ -18,6 +18,11 @@ labelled synthetic dataset, so a new installation works without private bank rec
 A separate benchmark command supports the IBM AML HI-Small CSV. Published large-data reports are
 retained as clearly identified upstream research evidence.
 
+**[Open the live FinTrace dashboard](https://fintrace-823928733279.us-central1.run.app)** — hosted on Google Cloud Run.
+The interactive views use generated synthetic demo data; the IBM tab shows saved upstream benchmark aggregates.
+An idle service scales to zero, so the first visit can take longer.
+See [Google Cloud deployment](docs/DEPLOY_GOOGLE_CLOUD.md) for settings, costs and verification.
+
 ![Local FinTrace network investigation view using synthetic demo data](docs/assets/investigation.png)
 
 ## Contents
@@ -175,7 +180,7 @@ retraining when you move a capacity slider or switch tabs. A screenshot is not u
 Open **http://127.0.0.1:8080/**. This mode reads only `website/data/public-results.json` and
 companion assets. It displays previously measured aggregate evidence and does not train models
 or expose account-level records. The [upstream hosted reference](https://lidonmiguel.github.io/signalgraph-aml/)
-belongs to the original project; this edition has not been deployed.
+belongs to the original project. The live FinTrace link above serves the interactive Streamlit application.
 
 ![Static FinTrace dashboard displaying saved upstream aggregate results](docs/assets/public-dashboard.png)
 
@@ -186,8 +191,9 @@ docker build -t fintrace-aml .
 docker run --rm -p 127.0.0.1:8501:8501 fintrace-aml
 ```
 
-The image includes the benchmark aggregates required by the application. Container execution
-has not been verified here; the completed checks cover the native Python installation.
+The image includes the benchmark aggregates, public theme and MIT license required by the application.
+This Dockerfile was built by Google Cloud Build and runs the hosted Cloud Run service.
+Local Windows Docker execution remains outside the completed checks.
 
 ## Use the dashboard
 
@@ -324,6 +330,11 @@ Ruff, verifies the static artifact allowlist and executes pytest. Check this rep
 Actions run before citing hosted CI success. The Pages workflow is manual-only; a source push
 does not deploy the dashboard.
 
+Hosted verification on 4 November 2026 covered all six tabs, capacity/case/label/segment
+controls, PNG export, reconnection and two independent browser sessions. A CSV saved through
+Chrome's native Save As dialog contained 100 unique risk-ranked cases and 42 positive labels,
+matching the displayed 42% precision. These checks validate the demo workflow, not real-world AML effectiveness.
+
 ## Repository structure
 
 ```text
@@ -371,7 +382,8 @@ FinTrace-AML-Risk-Analytics/
 - Benchmark evidence comes from a limited synthetic period, not long-term operational data.
 - Currency amounts are not converted into a common exchange-rate basis.
 - The dashboard uses its own cached demo; loading arbitrary CSVs into the UI is not implemented.
-- Docker execution and this edition's hosting remain unverified. No hosted URL is claimed.
+- The hosted demo uses bounded Cloud Run capacity and a time-limited trial. It is not a banking production service.
+- Local Windows Docker execution remains unverified; the container runs on Cloud Run.
 
 ## Troubleshooting
 
