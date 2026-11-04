@@ -28,18 +28,20 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {background: radial-gradient(circle at 12% 0%, #102942 0%, #07111f 38%);}
+    .stApp {background: radial-gradient(circle at 12% 0%, #172554 0%, #0B1120 38%);}
     [data-testid="stMetric"] {
-        background: linear-gradient(145deg, rgba(19,42,65,.96), rgba(10,26,43,.96));
-        border: 1px solid rgba(76,230,180,.16); border-radius: 14px; padding: 17px;
+        background: linear-gradient(145deg, rgba(21,31,53,.96), rgba(15,23,42,.96));
+        border: 1px solid rgba(129,140,248,.20); border-radius: 14px; padding: 17px;
         box-shadow: 0 8px 30px rgba(0,0,0,.18);
     }
-    [data-testid="stSidebar"] {background: #081522; border-right: 1px solid #193149;}
-    .fintrace-kicker {color:#39e6b0; font-size:.76rem; font-weight:700; letter-spacing:.18em;}
+    [data-testid="stSidebar"] {background: #0F172A; border-right: 1px solid #334155;}
+    [data-testid="stMultiSelect"] [data-tag],
+    [data-testid="stMultiSelect"] [data-tag] * {color:#0B1120;}
+    .fintrace-kicker {color:#818CF8; font-size:.76rem; font-weight:700; letter-spacing:.18em;}
     .fintrace-title {font-size:2.35rem; font-weight:750; margin:.1rem 0 .25rem;}
-    .fintrace-subtitle {color:#9db0c2; max-width:850px; margin-bottom:1.2rem;}
+    .fintrace-subtitle {color:#94A3B8; max-width:850px; margin-bottom:1.2rem;}
     .case-chip {display:inline-block; padding:.28rem .6rem; border-radius:99px;
-        background:#123047; color:#7bf1ca; font-size:.78rem; margin-right:.35rem;}
+        background:#1E2B55; color:#C7D2FE; font-size:.78rem; margin-right:.35rem;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -111,7 +113,7 @@ def network_figure(
                 x=[x0, x1],
                 y=[y0, y1],
                 mode="lines",
-                line={"width": 3 if illicit else 1.3, "color": "#ff5575" if illicit else "#395873"},
+                line={"width": 3 if illicit else 1.3, "color": "#FB7185" if illicit else "#64748B"},
                 hovertemplate=(
                     f"{source} → {target}<br>"
                     f"{money(attributes['weight'])}<extra></extra>"
@@ -125,7 +127,7 @@ def network_figure(
         x, y = positions[node]
         node_x.append(x)
         node_y.append(y)
-        node_color.append("#39e6b0" if node == account else "#5c8fb7")
+        node_color.append("#818CF8" if node == account else "#94A3B8")
         node_size.append(25 if node == account else 13 + min(graph.degree(node) * 2, 10))
         node_text.append(f"{node}<br>{graph.degree(node)} connections")
     node_trace = go.Scatter(
@@ -136,7 +138,7 @@ def network_figure(
         textposition="top center",
         hovertext=node_text,
         hoverinfo="text",
-        marker={"size": node_size, "color": node_color, "line": {"width": 1, "color": "#b8fff0"}},
+        marker={"size": node_size, "color": node_color, "line": {"width": 1, "color": "#C7D2FE"}},
         showlegend=False,
     )
     figure = go.Figure(data=[*edge_traces, node_trace])
@@ -191,7 +193,7 @@ alerts = rank_alerts(filtered, budget)
 st.markdown('<div class="fintrace-kicker">FINANCIAL CRIME ANALYTICS</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="fintrace-title">FinTrace: '
-    '<span style="color:#39e6b0">AML Risk Analytics</span></div>',
+    '<span style="color:#818CF8">AML Risk Analytics</span></div>',
     unsafe_allow_html=True,
 )
 st.markdown(
@@ -270,7 +272,7 @@ with benchmark_tab:
             y="value",
             color="metric",
             markers=True,
-            color_discrete_map={"Precision": "#ffcf66", "Recall": "#39e6b0"},
+            color_discrete_map={"Precision": "#60A5FA", "Recall": "#818CF8"},
             labels={"capacity": "Cases reviewed (K)", "value": "Metric", "metric": "Metric"},
         )
         benchmark_tradeoff.update_layout(
@@ -288,7 +290,7 @@ with benchmark_tab:
             x="capacity",
             y="lift",
             color="lift",
-            color_continuous_scale=["#24445e", "#39e6b0"],
+            color_continuous_scale=["#64748B", "#818CF8"],
             labels={"capacity": "Cases reviewed (K)", "lift": "Lift (×)"},
         )
         lift_chart.update_layout(
@@ -307,7 +309,7 @@ with benchmark_tab:
             y="cluster_name",
             orientation="h",
             color="median_value",
-            color_continuous_scale=["#24445e", "#39e6b0", "#ffcf66"],
+            color_continuous_scale=["#64748B", "#818CF8", "#C7D2FE"],
             labels={
                 "cases": "Evaluation account-days",
                 "cluster_name": "Behavioral segment",
@@ -374,7 +376,7 @@ with overview_tab:
             "x": "embedding_x",
             "y": "embedding_y",
             "color": "risk_score",
-            "color_continuous_scale": ["#24445e", "#39e6b0", "#ffd166", "#ff5575"],
+            "color_continuous_scale": ["#64748B", "#818CF8", "#FBBF24", "#FB7185"],
             "hover_name": "case_id",
             "hover_data": {
                 "cluster": True,
@@ -398,13 +400,13 @@ with overview_tab:
             filtered,
             x="risk_score",
             nbins=24,
-            color_discrete_sequence=["#39e6b0"],
+            color_discrete_sequence=["#818CF8"],
             labels={"risk_score": "Risk score"},
         )
         histogram.add_vline(
             x=float(alerts["risk_score"].min()),
             line_dash="dash",
-            line_color="#ffcf66",
+            line_color="#FBBF24",
             annotation_text="Alert threshold",
         )
         histogram.update_layout(
@@ -467,7 +469,7 @@ with capacity_tab:
             y=curve["precision"],
             name="Precision",
             mode="lines+markers",
-            line={"color": "#ffcf66", "width": 3},
+            line={"color": "#60A5FA", "width": 3},
         )
     )
     tradeoff.add_trace(
@@ -476,13 +478,13 @@ with capacity_tab:
             y=curve["recall"],
             name="Recall",
             mode="lines+markers",
-            line={"color": "#39e6b0", "width": 3},
+            line={"color": "#818CF8", "width": 3},
         )
     )
     tradeoff.add_vline(
         x=budget,
         line_dash="dash",
-        line_color="#f4f7fb",
+        line_color="#E2E8F0",
         annotation_text=f"Current capacity: {budget}",
     )
     tradeoff.update_layout(
@@ -576,7 +578,7 @@ with network_tab:
         )
         st.caption(
             "Nodes are accounts; lines aggregate transfers for the selected day. The selected "
-            "account is green. If labels are revealed, known laundering edges are pink."
+            "account is indigo. If labels are revealed, known laundering edges are pink."
         )
 
 with method_tab:

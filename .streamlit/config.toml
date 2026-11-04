@@ -1,10 +1,17 @@
 [theme]
 base = "dark"
-primaryColor = "#39E6B0"
-backgroundColor = "#07111F"
-secondaryBackgroundColor = "#0E1D2F"
-textColor = "#EDF7F4"
+primaryColor = "#818CF8"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#151F35"
+textColor = "#E2E8F0"
 font = "sans serif"
+
+blueColor = "#818CF8"
+blueBackgroundColor = "#1E2B55"
+blueTextColor = "#C7D2FE"
+codeTextColor = "#C7D2FE"
+codeBackgroundColor = "#151F35"
+linkColor = "#A5B4FC"
 
 [server]
 headless = true

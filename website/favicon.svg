@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>FinTrace: AML Risk Analytics</title>
-  <rect width="64" height="64" rx="14" fill="#102631"/>
-  <path d="M12 46V18h17M12 31h14" fill="none" stroke="#a8efcb" stroke-width="5" stroke-linecap="round"/>
-  <path d="M34 18h20M44 18v28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <path d="M12 46V18h17M12 31h14" fill="none" stroke="#818CF8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M34 18h20M44 18v28" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
 </svg>

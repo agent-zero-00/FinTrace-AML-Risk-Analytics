@@ -8,6 +8,7 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY app.py ./
+COPY .streamlit/config.toml ./.streamlit/config.toml
 COPY docs/benchmarks/ibm-hi-small ./docs/benchmarks/ibm-hi-small
 RUN python -m pip install .
 

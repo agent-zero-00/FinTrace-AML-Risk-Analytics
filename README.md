@@ -177,6 +177,8 @@ companion assets. It displays previously measured aggregate evidence and does no
 or expose account-level records. The [upstream hosted reference](https://lidonmiguel.github.io/signalgraph-aml/)
 belongs to the original project; this edition has not been deployed.
 
+![Static FinTrace dashboard displaying saved upstream aggregate results](docs/assets/public-dashboard.png)
+
 ### 4. Optional Docker path
 
 ```powershell
@@ -205,6 +207,10 @@ shows guidance, and restoring a segment restores the application views.
 **Reveal ground truth** displays synthetic outcomes for evaluation and network context. It does
 not change model fitting or risk scores. All interactive views use demo data; a CLI run on your
 own CSV does not automatically replace the dashboard's cached dataset.
+
+Both dashboards use a consistent navy and indigo theme, with distinct warning and high-risk colors.
+
+![Local FinTrace behavior map using synthetic demo data](docs/assets/overview.png)
 
 ## Run the command-line workflow
 

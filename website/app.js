@@ -2,6 +2,12 @@
 
 // All numbers come from a versioned, aggregate-only file deployed with the page.
 const DATA_URL = "data/public-results.json";
+// Chart colors share the page's theme tokens; numeric data is unchanged.
+const themeStyle = getComputedStyle(document.documentElement);
+const themeColors = Object.fromEntries(
+  ["line", "selection", "historical", "accent", "ink"].map((key) => [key, themeStyle.getPropertyValue(`--${key}`).trim()])
+);
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const formatCount = new Intl.NumberFormat("en-US");
 const budgetButtons = [...document.querySelectorAll("[data-capacity]")];
@@ -24,15 +30,15 @@ function chart(data, selectedIndex) {
 
   for (const value of [0, 20, 40, 60]) {
     const position = y(value);
-    svg.append(svgElement("line", {x1: 56, y1: position, x2: 666, y2: position, stroke: "#dce8df", "stroke-width": 1}));
+    svg.append(svgElement("line", {x1: 56, y1: position, x2: 666, y2: position, stroke: themeColors.line, "stroke-width": 1}));
     svg.append(svgElement("text", {x: 35, y: position + 4, "text-anchor": "end"}, String(value)));
   }
-  svg.append(svgElement("rect", {x: x(selectedIndex) - 20, y: 40, width: 40, height: 196, fill: "#e5f5e9", rx: 7}));
-  for (const [values, color] of [[data.historical.hits, "#e7a272"], [data.current.hits, "#1d9573"]]) {
+  svg.append(svgElement("rect", {x: x(selectedIndex) - 20, y: 40, width: 40, height: 196, fill: themeColors.selection, rx: 7}));
+  for (const [values, color] of [[data.historical.hits, themeColors.historical], [data.current.hits, themeColors.accent]]) {
     const points = values.map((hits, index) => `${x(index)},${y(hits)}`).join(" ");
     svg.append(svgElement("polyline", {points, fill: "none", stroke: color, "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round"}));
     values.forEach((hits, index) => {
-      svg.append(svgElement("circle", {cx: x(index), cy: y(hits), r: index === selectedIndex ? 6 : 4, fill: color, stroke: "white", "stroke-width": 2}));
+      svg.append(svgElement("circle", {cx: x(index), cy: y(hits), r: index === selectedIndex ? 6 : 4, fill: color, stroke: themeColors.ink, "stroke-width": 2}));
     });
   }
   data.capacities.forEach((capacity, index) => {
