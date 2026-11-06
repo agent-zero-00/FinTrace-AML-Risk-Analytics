@@ -138,3 +138,10 @@ Native Windows Docker execution and the full separately downloaded IBM benchmark
 - [Google Cloud trial terms](https://docs.cloud.google.com/free/docs/free-cloud-features)
 
 The original MIT attribution and separately governed IBM dataset terms remain unchanged.
+
+
+## Public demo recheck — 5 November 2026
+
+The anonymous live six-tab interface was exercised again without changing application/model code. The complete segment set showed 941 cases; selecting the high-frequency segment showed 324. Clearing all segments displayed an explicit selection warning, and restoring the full set restored 941. A capacity of 10 reviewed 10 cases with 8 positive labels (80.0% precision); a capacity of 250 reviewed 250 with 48 positives (19.2% precision,100.0% recall). Selecting another actual alert changed account/network evidence to ACC-00188, four transactions and four outgoing counterparties. Default capacity 100 and all segments were restored. A clean dependency installation passed 29 unmocked tests and Ruff.
+
+These are synthetic-demo observations, not real-bank validation. The fresh browser download event did not complete during the repeat CSV attempt, so no fresh CSV-save success is claimed; the actual native CSV receipt from 4 November remains the dated export evidence. No deployment, model, dataset, MIT attribution or billing changes were needed for this recheck.

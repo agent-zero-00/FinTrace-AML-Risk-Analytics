@@ -20,6 +20,7 @@ retained as clearly identified upstream research evidence.
 
 **[Open the live FinTrace dashboard](https://fintrace-823928733279.us-central1.run.app)** — hosted on Google Cloud Run.
 The interactive views use generated synthetic demo data; the IBM tab shows saved upstream benchmark aggregates.
+The live dashboard is public: visitors can explore all six tabs, change capacity and segment filters, inspect account networks and export the generated investigation queue without signing in or supplying API keys. It runs entirely on Cloud Run; the developer's laptop does not need to stay on.
 An idle service scales to zero, so the first visit can take longer.
 See [Google Cloud deployment](docs/DEPLOY_GOOGLE_CLOUD.md) for settings, costs and verification.
 
