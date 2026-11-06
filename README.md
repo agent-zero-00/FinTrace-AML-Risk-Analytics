@@ -2,12 +2,6 @@
 
 **Explainable anti-money laundering research: turn transaction histories into a ranked investigation queue.**
 
-[![CI](https://github.com/agent-zero-00/FinTrace-AML-Risk-Analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/agent-zero-00/FinTrace-AML-Risk-Analytics/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E)
-![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F4C95D.svg)](LICENSE)
-
 FinTrace is an unsupervised AML analytics application for exploring unusual account behavior.
 It groups accounts with similar activity, scores deviations within those groups and prioritizes
 account-days for an analyst with a limited review budget. The dashboard explains each selected
