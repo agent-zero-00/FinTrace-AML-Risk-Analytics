@@ -34,9 +34,56 @@ st.markdown(
         border: 1px solid rgba(129,140,248,.20); border-radius: 14px; padding: 17px;
         box-shadow: 0 8px 30px rgba(0,0,0,.18);
     }
-    [data-testid="stSidebar"] {background: #0F172A; border-right: 1px solid #334155;}
+    /* Compact right rail: presentation only; native widget state is unchanged. */
+    [data-testid="stAppViewContainer"] {flex-direction: row-reverse;}
+    [data-testid="stSidebar"] {
+        background: #0F172A; border-right: 0; border-left: 1px solid #293650;
+    }
+    [data-testid="stSidebarContent"] {padding-top: .5rem;}
+    [data-testid="stSidebarUserContent"] {padding: 1rem 1.25rem 2rem;}
+    [data-testid="stSidebar"] h3 {font-size: 1.15rem; font-weight: 600;}
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        color: #A4B1C8; font-size: .82rem; line-height: 1.6;
+    }
+    [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap: 1rem;}
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+        font-size: .875rem; font-weight: 500;
+    }
+    [data-testid="stSidebar"] [data-tag] {
+        max-width: 100%; background: #232E51; border-radius: 6px;
+    }
+    [data-testid="stSidebar"] [data-tag] *,
+    [data-testid="stSidebar"] [data-tag] {color: #E2E8F0 !important;}
+    [data-testid="stSidebar"] [data-tag] span {
+        white-space: normal; overflow: visible; text-overflow: clip;
+    }
+    [data-testid="stSidebar"] details {
+        border: 1px solid #293650; border-radius: 10px; background: #0B1120;
+    }
+    [data-testid="stSidebarCollapseButton"] svg,
+    [data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"] {
+        transform: rotate(180deg);
+    }
+    [data-testid="stExpandSidebarButton"] {
+        position: fixed; left: auto; right: 1rem; top: 4rem; z-index: 1000001;
+    }
+    [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {
+        transform: rotate(180deg);
+    }
+    [data-testid="stSidebarCollapsedControl"] svg,
+    [data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"] {
+        transform: rotate(180deg);
+    }
+    @media (max-width: 768px) {
+        [data-testid="stSidebar"] {left: auto; right: 0;}
+        [data-testid="stSidebar"][data-collapsed="true"] {transform: translateX(100%);}
+    }
     [data-testid="stMultiSelect"] [data-tag],
     [data-testid="stMultiSelect"] [data-tag] * {color:#0B1120;}
+    [data-testid="stMain"] h3 {font-size: 1.35rem; font-weight: 600;}
+    [data-testid="stMain"] h4 {font-size: 1.05rem; font-weight: 600;}
+    [data-testid="stMetric"] {min-height: 112px;}
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] {padding: .75rem;}
     .fintrace-kicker {color:#818CF8; font-size:.76rem; font-weight:700; letter-spacing:.18em;}
     .fintrace-title {font-size:2.35rem; font-weight:750; margin:.1rem 0 .25rem;}
     .fintrace-subtitle {color:#94A3B8; max-width:850px; margin-bottom:1.2rem;}
@@ -157,10 +204,7 @@ transactions, evaluation_cases, cluster_profiles = build_demo_state()
 benchmark_summary, benchmark_curve, benchmark_profiles = load_ibm_benchmark()
 
 st.sidebar.markdown("### Demo controls")
-st.sidebar.caption(
-    "These controls affect the interactive demo tabs. The IBM benchmark tab is a fixed, "
-    "read-only experiment."
-)
+st.sidebar.caption("Interactive demo tabs only.")
 max_budget = min(250, len(evaluation_cases))
 alert_budget = st.sidebar.slider(
     "Daily investigation capacity", 10, max_budget, min(100, max_budget), 10
@@ -169,16 +213,19 @@ segment_options = {
     f"{int(row.cluster)} · {row.cluster_name}": int(row.cluster)
     for row in cluster_profiles.itertuples(index=False)
 }
-selected_segment_labels = st.sidebar.multiselect(
-    "Behavioral segments",
-    list(segment_options),
-    default=list(segment_options),
-)
+with st.sidebar.expander("Behavioral segments", expanded=False):
+    selected_segment_labels = st.multiselect(
+        "Behavioral segments",
+        list(segment_options),
+        default=list(segment_options),
+    )
 reveal_labels = st.sidebar.toggle("Reveal ground truth", value=False)
-st.sidebar.caption(
-    "Ground truth is never used for clustering or anomaly scoring. "
-    "Reveal it only to evaluate the demo."
-)
+with st.sidebar.expander("About these controls", expanded=False):
+    st.caption(
+        "Ground truth is never used for clustering or anomaly scoring. "
+        "Reveal it only to evaluate the demo. "
+        "The IBM benchmark is a fixed, read-only experiment and is not affected by these controls."
+    )
 
 selected_clusters = [segment_options[label] for label in selected_segment_labels]
 filtered = evaluation_cases.loc[evaluation_cases["cluster"].isin(selected_clusters)].copy()
@@ -197,16 +244,23 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<div class="fintrace-subtitle">An explainable, unsupervised investigation console '
-    "that learns ordinary account behavior and prioritizes the cases most worth human "
-    "review.</div>",
+    '<div class="fintrace-subtitle">Review unusual account activity and '
+    'prioritize cases for human review. '
+    "Models group similar behavior and rank unusual activity; a high score is not proof "
+    "of money laundering.</div>",
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<span class="case-chip">v0.1</span>'
+    '<span class="case-chip">Synthetic demo</span>'
     '<span class="case-chip">IBM HI-Small benchmark published</span>'
-    '<span class="case-chip">5.08M transactions</span>',
+    '<span class="case-chip">IBM benchmark: 5.08M transactions</span>',
     unsafe_allow_html=True,
+)
+
+st.caption(
+    "Start with Behavior map, adjust review capacity using the controls on the right, "
+    "then open Investigation queue. Choose a case in Network explorer to inspect its transfers. "
+    "IBM benchmark shows separate historical results."
 )
 
 benchmark_tab, overview_tab, capacity_tab, queue_tab, network_tab, method_tab = st.tabs(
@@ -357,19 +411,34 @@ with benchmark_tab:
         )
 
 with overview_tab:
-    st.caption("Interactive deterministic demo · sidebar controls apply to this view")
+    st.caption("Generated synthetic demo data · use the controls on the right to explore")
     metric_columns = st.columns(5)
     metric_columns[0].metric("Cases monitored", f"{metrics['cases']:,}")
     metric_columns[1].metric("Alert capacity", f"{metrics['alert_budget']:,}")
-    metric_columns[2].metric("Precision @ K", f"{metrics['precision_at_k']:.1%}")
-    metric_columns[3].metric("Recall @ K", f"{metrics['recall_at_k']:.1%}")
-    metric_columns[4].metric("Lift over random", f"{metrics['lift_at_k']:.1f}×")
+    metric_columns[2].metric("Precision @ K", f"{metrics['precision_at_k']:.1%}",
+        help=(
+            'Of the top K reviewed cases, the percentage labelled positive in the '
+            'synthetic data. K is the current alert capacity.'
+        ),
+    )
+    metric_columns[3].metric("Recall @ K", f"{metrics['recall_at_k']:.1%}",
+        help=(
+            'Of all labelled positive cases in the selected demo population, the '
+            'percentage included in the review queue.'
+        ),
+    )
+    metric_columns[4].metric("Lift over random", f"{metrics['lift_at_k']:.1f}×",
+        help=(
+            'Queue precision divided by positive-label prevalence in the selected '
+            'demo population. This is not a real-world detection guarantee.'
+        ),
+    )
     left, right = st.columns([1.65, 1])
     with left:
         st.subheader("Behavioral landscape")
         plot_frame = filtered.copy()
         plot_frame["outcome"] = np.where(
-            plot_frame["is_laundering"].eq(1), "Confirmed laundering", "Unconfirmed"
+            plot_frame["is_laundering"].eq(1), "Synthetic positive", "Synthetic negative"
         )
         scatter_kwargs = {
             "data_frame": plot_frame,
@@ -511,6 +580,10 @@ with capacity_tab:
 
 with queue_tab:
     st.subheader("Ranked cases for analyst review")
+    st.caption(
+        'Highest risk scores appear first. Each row is one account on one day. '
+        'Export the current table using its download control.'
+    )
     queue = alerts[
         [
             "case_id",
@@ -540,13 +613,17 @@ with queue_tab:
             "total_value": "Value moved",
             "unique_out_counterparties": "Payees",
             "alert_reason": "Primary explanation",
-            "is_laundering": "Confirmed",
+            "is_laundering": "Synthetic label",
         },
         height=565,
     )
 
 with network_tab:
     st.subheader("Account relationship explorer")
+    st.caption(
+        'Choose a queued case to see its transfers for that day and why its '
+        'activity stands out.'
+    )
     selected_case = st.selectbox("Select an alert", alerts["case_id"].tolist())
     case = alerts.loc[alerts["case_id"].eq(selected_case)].iloc[0]
     st.markdown(

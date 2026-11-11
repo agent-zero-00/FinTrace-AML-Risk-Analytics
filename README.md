@@ -201,7 +201,11 @@ Local Windows Docker execution remains outside the completed checks.
 | **Network explorer** | The selected alert's one-hop transfer graph and largest deviations | Select a different alert and inspect its account/date-specific neighborhood |
 | **Methodology** | Temporal split, label exclusion, scoring and evaluation design | Compare the explanation with the source and model card |
 
-The sidebar's **Daily investigation capacity** changes the number of demo cases reviewed; it does
+The compact right-hand panel is shared by all six tabs. Expand **Behavioral segments** to
+change the existing selection and **About these controls** for guidance. The controls retain
+the same defaults and filtering behavior. On small screens the panel opens from the right.
+
+**Daily investigation capacity** changes the number of demo cases reviewed; it does
 not refit the model. **Behavioral segments** filters the demo population. An empty selection
 shows guidance, and restoring a segment restores the application views.
 
